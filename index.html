@@ -990,7 +990,72 @@
       .kpi-value { font-size: 22px; }
       .form-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+/* === 手机外屏 & 折叠屏展开专属美化（仅 <=960px 生效，不影响电脑端） === */
+@media (max-width: 960px) {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #f3f6f4 !important;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  header, .header, .top-banner, [class*="header"], [class*="banner"] {
+    border-radius: 0 0 20px 20px !important;
+    padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px 16px 16px !important;
+    box-shadow: 0 6px 20px rgba(15, 46, 37, 0.14) !important;
+  }
+
+  nav, .nav-tabs, .tab-bar, [class*="tabs"], [class*="nav"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar, .nav-tabs::-webkit-scrollbar, .tab-bar::-webkit-scrollbar {
+    display: none;
+  }
+  nav > *, .nav-tabs > *, .tab-bar > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  button, .btn, select, input[type="text"], input[type="search"], input[type="number"] {
+    min-height: 42px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+  }
+
+  .card, [class*="card"], [class*="stat"], [class*="kpi"] {
+    border-radius: 16px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  }
+}
+
+@media (max-width: 460px) {
+  header p, .header p, .subtitle, [class*="subtitle"] {
+    display: none !important;
+  }
+  .kpi-grid, .stats-grid, .cards-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+}
+
+@media (min-width: 461px) and (max-width: 960px) {
+  .kpi-grid, .stats-grid, .cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+</style>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b4d3e'/%3E%3Cstop offset='100%25' stop-color='%230f2e25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='none' stroke='%23d4af37' stroke-width='10' stroke-opacity='0.65'/%3E%3Ctext x='256' y='320' font-size='230' font-family='PingFang SC, Hiragino Sans GB, sans-serif' font-weight='700' fill='%23f5d061' text-anchor='middle'%3E锋%3C/text%3E%3C/svg%3E">
 </head>
 <body class="app-locked">
   <div id="appLockScreen" class="app-lock-screen">
