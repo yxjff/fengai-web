@@ -1,0 +1,3204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>锋AI助理 · 宜兴市新街茶场有限公司</title>
+  <link id="dynamicFavicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='8' y='8' width='104' height='104' rx='18' fill='%23d92b2b'/%3E%3Ctext x='60' y='52' text-anchor='middle' fill='%23ffffff' font-size='32' font-weight='bold' font-family='serif'%3E新茶%3C/text%3E%3Ctext x='60' y='92' text-anchor='middle' fill='%23ffffff' font-size='32' font-weight='bold' font-family='serif'%3E场街%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --brand-deep: #0f2e22;
+      --brand-mid: #164232;
+      --brand-accent: #1d6b4d;
+      --gold: #d4af37;
+      --bg-page: #eef2f6;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #cbd5e1;
+      --primary: #165dff;
+      --success: #009a61;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.app-locked main,
+    body.app-locked header,
+    body.app-locked footer {
+      filter: blur(8px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .app-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #091d15 0%, #133829 50%, #1b4d38 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app-lock-screen.unlocked {
+      display: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .lock-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .lock-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-deep);
+    }
+
+    .lock-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .lock-hint {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .lock-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(29, 107, 77, 0.16);
+    }
+
+    .lock-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .lock-actions .btn {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    #printMountArea {
+      display: none;
+    }
+
+    @media print {
+      body > *:not(#printMountArea) {
+        display: none !important;
+      }
+      #printMountArea {
+        display: block !important;
+        padding: 12mm;
+        background: #ffffff;
+        color: #111827;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      #printMountArea table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      #printMountArea th,
+      #printMountArea td {
+        border: 1px solid #9ca3af;
+        padding: 7px 9px;
+        font-size: 12px;
+      }
+    }
+
+    .app-header {
+      background: linear-gradient(120deg, #0b241a 0%, #153e2e 55%, #1c4f3b 100%);
+      color: #ffffff;
+      padding: 16px 28px;
+      box-shadow: 0 6px 22px rgba(11, 36, 26, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .header-top {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #e53935, #b71c1c);
+      border: 2px solid #ff8a80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      padding: 4px;
+    }
+
+    .seal-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      color: #ffffff;
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-company {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-platform-badge {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .sync-status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .sync-status-pill.ok {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .sync-status-pill.warn {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .brand-subline {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.4px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entity-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .entity-box span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+    }
+
+    .entity-select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .entity-select option {
+      background: #153e2e;
+      color: #ffffff;
+    }
+
+    .nav-bar {
+      max-width: 1480px;
+      margin: 14px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      color: rgba(255, 255, 255, 0.92);
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-tab:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-tab:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      color: var(--brand-deep);
+      border-color: #ffffff;
+      box-shadow: 0 3px 0 #94a3b8, 0 5px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 #ffffff;
+    }
+
+    .tab-pill {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      color: #ffffff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    .main-wrap {
+      width: 100%;
+      max-width: 1480px;
+      margin: 22px auto;
+      padding: 0 28px 32px;
+      flex: 1;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, #ffffff, #fafbfc);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 0 #e2e8f0, var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+    }
+
+    .kpi-card.accent-blue::before { background: var(--primary); }
+    .kpi-card.accent-green::before { background: var(--success); }
+    .kpi-card.accent-rose::before { background: var(--danger); }
+    .kpi-card.accent-amber::before { background: var(--warning); }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #cbd5e1, var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .kpi-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 0 #e2e8f0, var(--shadow-sm);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.1s ease;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #24825e, #165a40);
+      border-color: #124934;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0d3626, 0 4px 8px rgba(22, 90, 64, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-primary:active { box-shadow: 0 1px 0 #0d3626; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3576ff, #1452db);
+      border-color: #0f3fb0;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0a2e82, 0 4px 8px rgba(22, 93, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-blue:active { box-shadow: 0 1px 0 #0a2e82; }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      border-color: #b45309;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #78350f, 0 4px 8px rgba(217, 119, 6, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-amber:active { box-shadow: 0 1px 0 #78350f; }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #ef4444, #dc2626);
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #7f1d1d, 0 4px 8px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-danger:active { box-shadow: 0 1px 0 #7f1d1d; }
+
+    .btn-outline {
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      border-color: #cbd5e1;
+      color: #1e293b;
+      text-shadow: none;
+      box-shadow: 0 3px 0 #cbd5e1, 0 3px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+    }
+    .btn-outline:active { box-shadow: 0 1px 0 #cbd5e1; }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d263, #cfa124);
+      border-color: #a67c10;
+      color: #111827;
+      font-weight: 800;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 3px 0 #785809, 0 4px 10px rgba(207, 161, 36, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .btn-gold:active { box-shadow: 0 1px 0 #785809; }
+
+    .order-query-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .filter-item label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .filter-item input,
+    .filter-item select {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 11px 16px;
+      border-radius: 9px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f3f4f6;
+      color: #111827;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    tbody tr:hover { background: #f9fafb; }
+
+    .ledger-sheet-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 22px 24px;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 16px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .badge-draft { background: #e0f2fe; color: #075985; }
+    .badge-order { background: #ecfdf5; color: #065f46; }
+    .badge-invoice { background: #f3e8ff; color: #6b21a8; }
+    .badge-payway { background: #f1f5f9; color: #334155; }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+    .modal-backdrop.security-layer { z-index: 200; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-box.modal-sm { max-width: 560px; }
+    .modal-box.modal-security { max-width: 440px; border: 2px solid #fca5a5; }
+    .modal-box.modal-preview { max-width: 980px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .security-notice {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .security-error {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .preview-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .preview-paper {
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 22px 24px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .excel-preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .excel-preview-table th,
+    .excel-preview-table td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+
+    .excel-preview-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--text-sub); }
+    .form-field input, .form-field select, .form-field textarea {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(29, 107, 77, 0.14);
+    }
+
+    .combo-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .combo-input-row select {
+      width: 44%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .combo-input-row input {
+      width: 56%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .num-input-lg {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      font-variant-numeric: tabular-nums;
+      padding: 10px 12px !important;
+      min-width: 116px;
+    }
+
+    .line-header-row,
+    .line-item-row {
+      display: grid;
+      grid-template-columns: 2.3fr 1.15fr 0.85fr 1.15fr 1fr 64px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .line-header-row {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .tea-combo {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tea-combo select {
+      width: 44%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 13px;
+      background: #f8fafc;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .tea-combo input {
+      width: 56%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 10px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .line-item-row input[type="number"],
+    .line-item-row select.line-unit {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 10px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .line-subtotal {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand-accent);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .modal-total-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 14px 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+    }
+
+    .app-footer strong {
+      color: var(--brand-deep);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar, .order-query-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .app-header { padding: 12px 14px; }
+      .main-wrap { padding: 0 12px 24px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-value { font-size: 22px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="app-locked">
+  <div id="appLockScreen" class="app-lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <div class="brand-emblem" title="锋AI助理">
+          <div class="seal-grid">
+            <span>茶</span>
+            <span>新</span>
+            <span>场</span>
+            <span>街</span>
+          </div>
+        </div>
+        <div>
+          <div class="lock-title">锋AI助理 · 登录验证</div>
+          <div class="lock-sub">宜兴市新街茶场有限公司</div>
+        </div>
+      </div>
+
+      <div class="lock-hint">
+        为保护订单与账务数据，打开软件需验证登录密码（默认密码：<strong>888888</strong>，可在“设置”中修改）。
+      </div>
+
+      <div class="form-field">
+        <label>登录密码</label>
+        <input id="appLoginPasswordInput" class="lock-input" type="password" placeholder="请输入登录密码" onkeydown="if(event.key==='Enter') submitAppLogin();" />
+        <div id="appLoginErrorMsg" class="security-error"></div>
+      </div>
+
+      <div class="lock-actions">
+        <button class="btn btn-primary" onclick="submitAppLogin()">🔓 解锁进入系统</button>
+        <button class="btn btn-outline" onclick="resetLoginPasswordPrompt()">🔑 重置密码</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printMountArea"></div>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-lockup">
+        <div class="brand-emblem" title="锋AI助理">
+          <div class="seal-grid">
+            <span>茶</span>
+            <span>新</span>
+            <span>场</span>
+            <span>街</span>
+          </div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-company">
+            <span>锋AI助理</span>
+            <span class="brand-platform-badge">宜兴市新街茶场有限公司</span>
+            <span id="nasSyncStatusBadge" class="sync-status-pill">⚪ 未配置 NAS 云同步</span>
+          </div>
+          <div class="brand-subline">送货单 · 销货清单 · 电脑与手机端 NAS 自动实时同步</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="btn btn-outline btn-sm" onclick="lockAppNow()">🔒 锁定屏幕</button>
+        <div class="entity-box">
+          <span>默认发货抬头</span>
+          <select id="companySelect" class="entity-select" onchange="switchDefaultCompany(this.value)">
+            <option value="xinjie">宜兴市新街茶场有限公司</option>
+            <option value="fengyun">宜兴市锋韵茶艺有限公司</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" onclick="openNasModal()">☁️ NAS 自动同步设置</button>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <div class="nav-tabs">
+        <button id="nav-orders" class="nav-tab active" onclick="switchTab('orders')">📋 销售订单</button>
+        <button id="nav-drafts" class="nav-tab" onclick="switchTab('drafts')">📦 待发货预备单 <span class="tab-pill" id="draftCountBadge">0</span></button>
+        <button id="nav-customers" class="nav-tab" onclick="switchTab('customers')">👥 客户名单管理</button>
+        <button id="nav-export" class="nav-tab" onclick="switchTab('export')">📑 销货清单与送货单</button>
+        <button id="nav-settings" class="nav-tab" onclick="switchTab('settings')">⚙️ 茶品 / 运输 / 安全与双抬头</button>
+      </div>
+
+      <div>
+        <button class="btn btn-gold" onclick="openOrderModal('order')">➕ 新建销售订单</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="kpi-grid">
+      <div class="kpi-card accent-blue" onclick="filterOrdersBy('month')">
+        <div class="kpi-top">
+          <span class="kpi-label">本月销售额</span>
+          <span class="kpi-tag">点击看当月</span>
+        </div>
+        <div class="kpi-value" id="kpiMonthSales">¥0</div>
+        <div class="kpi-sub" id="kpiMonthCount">本月共 0 笔销售订单</div>
+      </div>
+
+      <div class="kpi-card accent-green" onclick="filterOrdersBy('paid')">
+        <div class="kpi-top">
+          <span class="kpi-label">本月已到账</span>
+          <span class="kpi-tag">点击看已收</span>
+        </div>
+        <div class="kpi-value" id="kpiMonthReceived">¥0</div>
+        <div class="kpi-sub">含全款与分期已回款金额</div>
+      </div>
+
+      <div class="kpi-card accent-rose" onclick="filterOrdersBy('unpaid')">
+        <div class="kpi-top">
+          <span class="kpi-label">全部待收尾款</span>
+          <span class="kpi-tag">点击看欠款</span>
+        </div>
+        <div class="kpi-value" id="kpiTotalReceivable">¥0</div>
+        <div class="kpi-sub" id="kpiOverdueCount">未结清销售订单：0 笔</div>
+      </div>
+
+      <div class="kpi-card accent-amber" onclick="switchTab('drafts')">
+        <div class="kpi-top">
+          <span class="kpi-label">待发货预备单</span>
+          <span class="kpi-tag">点击安排发货</span>
+        </div>
+        <div class="kpi-value" id="kpiDraftCount">0 单</div>
+        <div class="kpi-sub">确认发货后自动转入销售订单</div>
+      </div>
+    </section>
+
+    <section id="tab-orders" class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>🧾 销售订单管理与查询</span>
+          <span class="panel-sub" id="orderFilterLabel">（当前筛选：全部销售订单）</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline" onclick="pullFromNas(false)">🔄 立即同步手机/NAS</button>
+          <button class="btn btn-outline" onclick="resetOrderQuery()">↺ 重置订单查询</button>
+          <button class="btn btn-danger" onclick="requestSettleAllReceivables()">🔐 待收一键结清</button>
+          <button class="btn btn-primary" onclick="openOrderModal('order')">➕ 新建销售订单</button>
+        </div>
+      </div>
+
+      <div class="order-query-bar">
+        <div class="filter-item">
+          <label>客户单位 / 单号搜索</label>
+          <input id="ordSearchKeyword" type="text" placeholder="输入客户名或单号..." oninput="renderAll()" />
+        </div>
+        <div class="filter-item">
+          <label>开票状态筛选</label>
+          <select id="ordSearchInvoice" onchange="renderAll()">
+            <option value="">全部开票状态</option>
+            <option value="未开票">未开票</option>
+            <option value="已开票">已开票</option>
+            <option value="已开票未付款">已开票未付款</option>
+            <option value="已开票已付款">已开票已付款</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>付款方式筛选</label>
+          <select id="ordSearchPayWay" onchange="renderAll()">
+            <option value="">全部付款方式</option>
+            <option value="现金">现金</option>
+            <option value="支付宝">支付宝</option>
+            <option value="微信">微信</option>
+            <option value="银行账号">银行账号</option>
+            <option value="POS付款">POS付款</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>发货抬头</label>
+          <select id="ordSearchCompany" onchange="renderAll()">
+            <option value="">全部抬头</option>
+            <option value="xinjie">宜兴市新街茶场有限公司</option>
+            <option value="fengyun">宜兴市锋韵茶艺有限公司</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>收款状态</label>
+          <select id="ordSearchPayState" onchange="renderAll()">
+            <option value="all">全部状态</option>
+            <option value="unpaid">有待收款</option>
+            <option value="paid">已收款</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>单号</th>
+              <th>客户</th>
+              <th>茶品</th>
+              <th style="text-align:center;width:56px;">规格</th>
+              <th style="text-align:center;width:56px;">数量</th>
+              <th style="text-align:right;width:82px;">单价</th>
+              <th style="text-align:right;width:90px;">金额</th>
+              <th>备注</th>
+              <th style="width:170px;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-drafts" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>📦 待发货预备单</span>
+          <span class="panel-sub">（备货登记，确认发货后自动转入销售订单）</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-amber" onclick="openOrderModal('draft')">➕ 新建待发货预备单</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期 / 预备单号</th>
+              <th>客户单位</th>
+              <th>发货抬头</th>
+              <th>茶品明细</th>
+              <th>开票 / 付款 / 运输</th>
+              <th>预估金额</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="draftsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-customers" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>👥 客户名单管理</span>
+          <span class="panel-sub">（支持新增、编辑、删除客户档案，以及历史客户一键下单）</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-primary" onclick="openCustomerModal()">➕ 新增客户</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>客户单位名称</th>
+              <th>联系电话</th>
+              <th>收货地址</th>
+              <th>历史销售单数</th>
+              <th>累计待收尾款</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="customersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-export" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>📑 销货清单与送货单</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-blue" onclick="previewSalesListDoc('pdf')">👁️ 销货清单 PDF</button>
+          <button class="btn btn-primary" onclick="previewSalesListDoc('word')">👁️ 销货清单 Word</button>
+          <button class="btn btn-amber" onclick="previewSalesListDoc('excel')">👁️ 销货清单 Excel</button>
+          <button class="btn btn-outline" onclick="resetLedgerFilters()">↺ 重置筛选</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label>按月自动生成清单</label>
+          <select id="filterMonthPresetSelect" onchange="applyMonthPreset(this.value)">
+            <option value="">自定义日期范围</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>选择单位（客户）</label>
+          <select id="filterCustomerSelect" onchange="renderLedger()">
+            <option value="">全部单位</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>开票状态</label>
+          <select id="filterInvoiceSelect" onchange="renderLedger()">
+            <option value="">全部开票状态</option>
+            <option value="未开票">未开票</option>
+            <option value="已开票">已开票</option>
+            <option value="已开票未付款">已开票未付款</option>
+            <option value="已开票已付款">已开票已付款</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>付款方式</label>
+          <select id="filterPayWaySelect" onchange="renderLedger()">
+            <option value="">全部付款方式</option>
+            <option value="现金">现金</option>
+            <option value="支付宝">支付宝</option>
+            <option value="微信">微信</option>
+            <option value="银行账号">银行账号</option>
+            <option value="POS付款">POS付款</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>单据类型</label>
+          <select id="filterDocTypeSelect" onchange="renderLedger()">
+            <option value="order">仅销售订单</option>
+            <option value="all">全部流水（销售+预备）</option>
+            <option value="draft">仅待发货预备单</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label>开始日期</label>
+          <input id="filterStartDate" type="date" onchange="renderLedger()" />
+        </div>
+        <div class="filter-item">
+          <label>结束日期</label>
+          <input id="filterEndDate" type="date" onchange="renderLedger()" />
+        </div>
+      </div>
+
+      <div class="summary-strip" id="ledgerSummaryStrip">
+        <span>共筛选出 0 笔订单</span>
+        <span>合计金额：¥0</span>
+      </div>
+
+      <div id="ledgerSheetPreview" class="ledger-sheet-box"></div>
+
+      <div class="panel-header" style="margin-top:24px;">
+        <div class="panel-title">
+          <span>🚚 单笔送货单预览与导出</span>
+          <span class="panel-sub">（每笔单据可单独生成送货单 PDF / Word / Excel）</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期 / 单号</th>
+              <th>类型</th>
+              <th>客户单位</th>
+              <th>发货抬头</th>
+              <th>茶品明细</th>
+              <th>开票 / 付款 / 金额</th>
+              <th>送货单预览（PDF / Word / Excel）</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="panel hidden">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>⚙️ 茶品目录、运输方式、登录与敏感操作密码配置</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-amber" onclick="requestChangeSecurityPassword()">🔐 修改登录与操作密码</button>
+          <button class="btn btn-primary" onclick="saveSettings()">💾 保存配置</button>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>宜兴市新街茶场有限公司 — 抬头/地址/电话/开户行</label>
+          <textarea id="cfgXinjie" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+          <label>宜兴市锋韵茶艺有限公司 — 抬头/地址/电话/开户行</label>
+          <textarea id="cfgFengyun" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+          <label>常用茶品目录（每行一个：品名|默认单价|默认单位，如 阳羡红茶礼盒|280|盒）</label>
+          <textarea id="cfgTeas" rows="5"></textarea>
+        </div>
+        <div class="form-field">
+          <label>常用运输方式（每行一个，新建或修改订单时可直接下拉选择）</label>
+          <textarea id="cfgLogistics" rows="5"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    © 2026 <strong>锋AI助理</strong> ｜ 宜兴市新街茶场有限公司（默认登录与安全密码：888888）
+  </footer>
+
+  <div id="securityPasswordModal" class="modal-backdrop security-layer">
+    <div class="modal-box modal-security">
+      <div class="modal-header">
+        <h3 id="securityModalTitle">🔐 敏感操作二次确认</h3>
+        <button class="btn btn-outline btn-sm" onclick="cancelSecurityModal()">✕ 取消</button>
+      </div>
+      <div id="securityModalDesc" class="security-notice">
+        当前操作涉及敏感账务或数据删除，请输入管理密码进行二次确认。
+      </div>
+      <div class="form-field">
+        <label>请输入安全密码</label>
+        <input id="securityPasswordInput" type="password" placeholder="输入安全密码（默认 888888）" onkeydown="if(event.key==='Enter') confirmSecurityModal();" />
+        <div id="securityErrorMsg" class="security-error"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="cancelSecurityModal()">取消</button>
+        <button class="btn btn-danger" onclick="confirmSecurityModal()">确认执行</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="docPreviewModal" class="modal-backdrop">
+    <div class="modal-box modal-preview">
+      <div class="modal-header">
+        <h3 id="previewModalTitle">单据预览</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('docPreviewModal')">✕ 关闭</button>
+      </div>
+
+      <div class="preview-meta-bar">
+        <span id="previewFormatBadge">当前格式：PDF</span>
+        <span id="previewFileHint">请先预览核对，再决定是否打印或导出文件</span>
+      </div>
+
+      <div id="previewContentArea" class="preview-paper"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('docPreviewModal')">取消 / 不打印</button>
+        <button class="btn btn-blue" onclick="executePreviewPrint()">🖨️ 确认打印</button>
+        <button id="previewDownloadBtn" class="btn btn-primary" onclick="executePreviewDownload()">⬇️ 导出文件</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">新建销售订单</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('orderModal')">✕ 关闭</button>
+      </div>
+      <input type="hidden" id="orderMode" value="order" />
+      <input type="hidden" id="editingOrderId" value="" />
+      <div class="form-grid">
+        <div class="form-field">
+          <label>客户单位名称 *</label>
+          <input id="ordCustomer" list="customerDatalist" placeholder="输入或选择客户单位名称" />
+          <datalist id="customerDatalist"></datalist>
+        </div>
+        <div class="form-field">
+          <label>发货抬头</label>
+          <select id="ordCompany">
+            <option value="xinjie">宜兴市新街茶场有限公司</option>
+            <option value="fengyun">宜兴市锋韵茶艺有限公司</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>开单日期</label>
+          <input id="ordDate" type="date" />
+        </div>
+        <div class="form-field">
+          <label>运输方式（左侧下拉选目录 / 右侧可直接填写）</label>
+          <div class="combo-input-row">
+            <select id="ordLogisticsSelect" onchange="onLogisticsSelectChange(this.value)"></select>
+            <input id="ordLogistics" type="text" placeholder="如：物流专车 / 顺丰快递 / 客户自提" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>开票状态</label>
+          <select id="ordInvoiceStatus">
+            <option value="未开票">未开票</option>
+            <option value="已开票">已开票</option>
+            <option value="已开票未付款">已开票未付款</option>
+            <option value="已开票已付款">已开票已付款</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>付款方式</label>
+          <select id="ordPaymentMethod">
+            <option value="现金">现金</option>
+            <option value="支付宝">支付宝</option>
+            <option value="微信">微信</option>
+            <option value="银行账号">银行账号</option>
+            <option value="POS付款">POS付款</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>已收金额（元）</label>
+          <input id="ordPaid" class="num-input-lg" type="number" step="0.01" value="0" />
+        </div>
+        <div class="form-field">
+          <label>备注说明</label>
+          <input id="ordRemark" placeholder="如：王一自用 / 送宜兴大酒店（留空则不显示）" />
+        </div>
+      </div>
+
+      <div style="margin: 12px 0 8px; display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">茶品明细（支持从目录选择或直接手填品名，数量可选盒/斤）</strong>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addOrderLineRow()">+ 添加茶品行</button>
+      </div>
+
+      <div class="line-header-row">
+        <div>茶品名称（左侧下拉选目录 / 右侧可直接改名）</div>
+        <div>数量</div>
+        <div>单位（盒/斤）</div>
+        <div>单价（元）</div>
+        <div style="text-align:right;">小计</div>
+        <div style="text-align:center;">操作</div>
+      </div>
+      <div id="orderLinesContainer"></div>
+
+      <div class="modal-total-bar">
+        <span>本单合计金额：<strong id="modalOrderTotal" style="font-size:20px;color:#0f2e22;">¥0.00</strong></span>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('orderModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveOrder()">💾 保存订单</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="customerModal" class="modal-backdrop">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3 id="customerModalTitle">新增客户</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('customerModal')">✕ 关闭</button>
+      </div>
+      <input type="hidden" id="custEditOldName" value="" />
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-field">
+          <label>客户单位名称 *</label>
+          <input id="custNameInput" placeholder="请输入客户公司或个人名称" />
+        </div>
+        <div class="form-field">
+          <label>联系电话</label>
+          <input id="custPhoneInput" placeholder="请输入手机号或座机号" />
+        </div>
+        <div class="form-field">
+          <label>收货地址</label>
+          <input id="custAddressInput" placeholder="请输入详细收货地址" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('customerModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveCustomerForm()">💾 保存客户信息</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nasModal" class="modal-backdrop">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3>☁️ 公网 NAS WebDAV 实时同步设置</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('nasModal')">✕ 关闭</button>
+      </div>
+      <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;margin-bottom:14px;">
+        配置好公网 NAS 的 WebDAV 地址后，电脑每次新增/修改订单会自动推送至 NAS，手机打开此网页每 4 秒自动同步最新订单。
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-field">
+          <label>公网 WebDAV 文件完整 URL（如 https://你的域名:5006/tea-erp-db.json）</label>
+          <input id="nasUrl" placeholder="https://你的公网域名:5006/tea-erp-db.json" />
+        </div>
+        <div class="form-field">
+          <label>NAS 用户名</label>
+          <input id="nasUser" placeholder="输入 NAS 登录账号" />
+        </div>
+        <div class="form-field">
+          <label>NAS 密码 / 应用密码</label>
+          <input id="nasPass" type="password" placeholder="输入 NAS 密码" />
+        </div>
+        <div class="form-field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="nasAutoSync" type="checkbox" style="width:16px;height:16px;" checked />
+            <span>开启电脑/手机自动双向实时同步（推荐）</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('nasModal')">取消</button>
+        <button class="btn btn-amber" onclick="pullFromNas(false)">⬇️ 从 NAS 拉取覆盖本地</button>
+        <button class="btn btn-primary" onclick="syncWithNas(false)">⬆️ 保存并立即推送至 NAS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'TEA_ERP_DB_V1';
+    const SYSTEM_BRAND_FOOTER = '锋AI助理';
+
+    const DEFAULT_DB = {
+      activeCompany: 'xinjie',
+      orderFilter: 'all',
+      securityPassword: '',
+      updatedAt: 0,
+      orders: [],
+      drafts: [],
+      customers: [],
+      config: {
+        xinjie: '宜兴市新街茶场有限公司\n地址：宜兴市新街街道绿洲南路 · 电话：13961580777',
+        fengyun: '宜兴市锋韵茶艺有限公司\n地址：江苏省宜兴市新街街道绿洲南路3号 · 电话：13961580777',
+        teas: [
+          '阳羡红茶礼盒|280|盒',
+          '阳羡散装红茶|260|斤',
+          '新街手工绿茶|220|斤',
+          '老白茶饼|190|饼'
+        ],
+        logistics: ['物流专车', '顺丰快递', '客户自提', '同城配送', '德邦物流']
+      },
+      nas: { url: '', user: '', pass: '', autoSync: true }
+    };
+
+    let db = loadDB();
+    let currentPreviewState = null;
+    let pendingSecurityCallback = null;
+    let isSyncing = false;
+    let pushTimer = null;
+
+    function getActiveSecurityPassword() {
+      return db.securityPassword && String(db.securityPassword).trim()
+        ? String(db.securityPassword).trim()
+        : '888888';
+    }
+
+    function lockAppNow() {
+      document.body.classList.add('app-locked');
+      const lockScreen = document.getElementById('appLockScreen');
+      const inp = document.getElementById('appLoginPasswordInput');
+      const err = document.getElementById('appLoginErrorMsg');
+      if (err) err.textContent = '';
+      if (inp) inp.value = '';
+      if (lockScreen) lockScreen.classList.remove('unlocked');
+      setTimeout(() => {
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function submitAppLogin() {
+      const inp = document.getElementById('appLoginPasswordInput');
+      const err = document.getElementById('appLoginErrorMsg');
+      const entered = (inp && inp.value ? inp.value : '').trim();
+      if (entered !== getActiveSecurityPassword()) {
+        if (err) err.textContent = '❌ 登录密码不正确，请重新输入（默认 888888）';
+        return;
+      }
+      if (err) err.textContent = '';
+      if (inp) inp.value = '';
+      document.body.classList.remove('app-locked');
+      const lockScreen = document.getElementById('appLockScreen');
+      if (lockScreen) lockScreen.classList.add('unlocked');
+    }
+
+    function resetLoginPasswordPrompt() {
+      const confirmReset = confirm('如忘记密码，可将登录与操作密码恢复为默认密码 888888。是否确认恢复？');
+      if (!confirmReset) return;
+      db.securityPassword = '888888';
+      saveDB();
+      const err = document.getElementById('appLoginErrorMsg');
+      if (err) err.textContent = '✅ 已恢复默认密码 888888，请输入后解锁';
+    }
+
+    function getBridge() {
+      return window.electronAPI || window.desktopAPI || null;
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DB));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DB)),
+          ...parsed,
+          config: { ...DEFAULT_DB.config, ...(parsed.config || {}) },
+          nas: { ...DEFAULT_DB.nas, ...(parsed.nas || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
+
+    function updateSyncStatusBadge(statusType, text) {
+      const el = document.getElementById('nasSyncStatusBadge');
+      if (!el) return;
+      el.className = 'sync-status-pill' + (statusType ? ' ' + statusType : '');
+      el.textContent = text;
+    }
+
+    function saveDB(skipPush = false) {
+      if (!skipPush) {
+        db.updatedAt = Date.now();
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+      if (!skipPush && db.nas && db.nas.url && db.nas.autoSync !== false) {
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => {
+          syncWithNas(true);
+        }, 400);
+      }
+    }
+
+    async function webdavRequest({ url, username, password, method, body }) {
+      const bridge = getBridge();
+      if (bridge && typeof bridge.webdavSync === 'function') {
+        return await bridge.webdavSync({ url, username, password, method, body });
+      }
+      const headers = { 'Content-Type': 'application/json; charset=utf-8' };
+      if (username || password) {
+        headers['Authorization'] = 'Basic ' + btoa(unescape(encodeURIComponent(`${username}:${password}`)));
+      }
+      const resp = await fetch(url, {
+        method,
+        headers,
+        body: method === 'PUT' ? body : undefined,
+        cache: 'no-store'
+      });
+      const text = await resp.text();
+      return { ok: resp.ok, status: resp.status, body: text };
+    }
+
+    async function syncWithNas(silent = false) {
+      if (!silent) {
+        db.nas.url = document.getElementById('nasUrl').value.trim();
+        db.nas.user = document.getElementById('nasUser').value.trim();
+        db.nas.pass = document.getElementById('nasPass').value;
+        db.nas.autoSync = document.getElementById('nasAutoSync').checked;
+        db.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      }
+
+      if (!db.nas || !db.nas.url) {
+        updateSyncStatusBadge('', '⚪ 未配置 NAS 云同步');
+        if (!silent) alert('请先填写公网 NAS WebDAV 文件地址');
+        return;
+      }
+
+      if (isSyncing) return;
+      isSyncing = true;
+      updateSyncStatusBadge('warn', '🟡 正在同步至 NAS...');
+
+      try {
+        const res = await webdavRequest({
+          url: db.nas.url,
+          username: db.nas.user,
+          password: db.nas.pass,
+          method: 'PUT',
+          body: JSON.stringify(db, null, 2)
+        });
+        if (res && res.ok) {
+          const timeStr = new Date().toTimeString().slice(0, 8);
+          updateSyncStatusBadge('ok', `🟢 已与 NAS 实时同步 (${timeStr})`);
+          if (!silent) {
+            alert('✅ 已保存并推送至公网 NAS，手机端将自动同步更新');
+            closeModal('nasModal');
+          }
+        } else {
+          updateSyncStatusBadge('warn', '⚠️ NAS 推送异常，请检查网络或跨域');
+          if (!silent) alert('❌ 同步失败：' + (res.error || res.status || '请检查地址与账号密码'));
+        }
+      } catch (err) {
+        updateSyncStatusBadge('warn', '⚠️ NAS 连接失败');
+        if (!silent) alert('❌ 连接 NAS 失败：' + err.message);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pullFromNas(silent = true) {
+      if (!db.nas || !db.nas.url || isSyncing) return;
+      isSyncing = true;
+      try {
+        const res = await webdavRequest({
+          url: db.nas.url,
+          username: db.nas.user,
+          password: db.nas.pass,
+          method: 'GET'
+        });
+        if (res && res.ok && res.body) {
+          const remote = JSON.parse(res.body);
+          if (remote && typeof remote === 'object') {
+            const remoteTs = Number(remote.updatedAt || 0);
+            const localTs = Number(db.updatedAt || 0);
+            if (!silent || remoteTs > localTs) {
+              const keepNasCfg = { ...db.nas };
+              const keepPwd = db.securityPassword;
+              db = {
+                ...JSON.parse(JSON.stringify(DEFAULT_DB)),
+                ...remote,
+                config: { ...DEFAULT_DB.config, ...(remote.config || {}) },
+                nas: keepNasCfg,
+                securityPassword: remote.securityPassword || keepPwd
+              };
+              saveDB(true);
+              renderAll();
+            }
+            const timeStr = new Date().toTimeString().slice(0, 8);
+            updateSyncStatusBadge('ok', `🟢 已与 NAS 实时同步 (${timeStr})`);
+            if (!silent) {
+              alert('✅ 已从 NAS 拉取最新数据');
+              closeModal('nasModal');
+            }
+          }
+        }
+      } catch (e) {
+        if (!silent) alert('❌ 从 NAS 拉取失败：' + e.message);
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    setInterval(() => {
+      if (db.nas && db.nas.url && db.nas.autoSync !== false && !document.hidden) {
+        pullFromNas(true);
+      }
+    }, 4000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && db.nas && db.nas.url && db.nas.autoSync !== false) {
+        pullFromNas(true);
+      }
+    });
+
+    function requireSecurityPassword(title, desc, onVerified) {
+      pendingSecurityCallback = onVerified;
+      document.getElementById('securityModalTitle').textContent = title || '🔐 敏感操作二次确认';
+      document.getElementById('securityModalDesc').textContent =
+        desc || '此操作涉及敏感账务或数据删除，请输入安全密码后继续。';
+      const inp = document.getElementById('securityPasswordInput');
+      inp.value = '';
+      document.getElementById('securityErrorMsg').textContent = '';
+      document.getElementById('securityPasswordModal').classList.add('show');
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function cancelSecurityModal() {
+      pendingSecurityCallback = null;
+      document.getElementById('securityPasswordModal').classList.remove('show');
+    }
+
+    function confirmSecurityModal() {
+      const entered = (document.getElementById('securityPasswordInput').value || '').trim();
+      const expected = getActiveSecurityPassword();
+      if (entered !== expected) {
+        document.getElementById('securityErrorMsg').textContent = '❌ 安全密码不正确，请重新输入';
+        return;
+      }
+      const cb = pendingSecurityCallback;
+      cancelSecurityModal();
+      if (typeof cb === 'function') cb();
+    }
+
+    function requestChangeSecurityPassword() {
+      requireSecurityPassword(
+        '🔐 验证当前密码',
+        '修改登录与敏感操作密码前，请先输入当前密码（默认 888888）。',
+        () => {
+          const nextPwd = prompt('请输入新的密码（至少 4 位，同时用于登录与敏感操作）：', getActiveSecurityPassword());
+          if (!nextPwd || nextPwd.trim().length < 4) {
+            alert('密码长度至少 4 位，已取消修改');
+            return;
+          }
+          db.securityPassword = nextPwd.trim();
+          saveDB();
+          alert('✅ 登录与敏感操作密码已更新');
+        }
+      );
+    }
+
+    function getCompanyName(code) {
+      return code === 'fengyun' ? '宜兴市锋韵茶艺有限公司' : '宜兴市新街茶场有限公司';
+    }
+
+    function getCompanyInfo(code) {
+      return code === 'fengyun'
+        ? (db.config.fengyun || getCompanyName(code))
+        : (db.config.xinjie || getCompanyName(code));
+    }
+
+    function getCompanyMetaText(code) {
+      const title = getCompanyName(code);
+      return getCompanyInfo(code)
+        .split('\n')
+        .map((s) => s.trim())
+        .filter((s) => s && s !== title)
+        .join(' · ');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatMoney(num) {
+      const n = Number(num || 0);
+      if (!Number.isFinite(n)) return '¥0';
+      return '¥' + n.toLocaleString('en-US', {
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatQtyDisplay(num) {
+      const n = Number(num || 0);
+      if (!Number.isFinite(n)) return '0';
+      return Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+    }
+
+    function amountToChineseUpper(num) {
+      const n = Math.round(Number(num || 0) * 100);
+      if (!Number.isFinite(n) || n <= 0) return '零元整';
+      const digits = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+      const units = ['', '拾', '佰', '仟'];
+      const bigUnits = ['', '万', '亿'];
+
+      const yuan = Math.floor(n / 100);
+      const jiao = Math.floor((n % 100) / 10);
+      const fen = n % 10;
+
+      let result = '';
+      if (yuan > 0) {
+        const s = String(yuan);
+        const len = s.length;
+        let zeroFlag = false;
+        for (let i = 0; i < len; i++) {
+          const d = parseInt(s[i], 10);
+          const posFromRight = len - 1 - i;
+          const uIdx = posFromRight % 4;
+          const bIdx = Math.floor(posFromRight / 4);
+
+          if (d === 0) {
+            zeroFlag = true;
+          } else {
+            if (zeroFlag) {
+              result += '零';
+              zeroFlag = false;
+            }
+            result += digits[d] + units[uIdx];
+          }
+
+          if (uIdx === 0 && bIdx > 0) {
+            const groupStart = Math.max(0, i - 3);
+            const groupSlice = s.slice(groupStart, i + 1);
+            if (parseInt(groupSlice, 10) > 0) {
+              result += bigUnits[bIdx];
+              zeroFlag = false;
+            }
+          }
+        }
+        result += '元';
+      }
+
+      if (jiao === 0 && fen === 0) {
+        result += '整';
+      } else {
+        if (jiao > 0) result += digits[jiao] + '角';
+        if (fen > 0) result += digits[fen] + '分';
+      }
+      return result;
+    }
+
+    function generateOrderNo(mode) {
+      const d = new Date();
+      const ymd =
+        d.getFullYear().toString() +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        String(d.getDate()).padStart(2, '0');
+      const prefix = mode === 'draft' ? `备SO${ymd}-` : `SO${ymd}-`;
+      const existingList = mode === 'draft' ? db.drafts : db.orders;
+
+      let maxSeq = 0;
+      existingList.forEach((item) => {
+        const idStr = String(item.id || '');
+        if (idStr.startsWith(prefix)) {
+          const tail = idStr.slice(prefix.length);
+          const num = parseInt(tail, 10);
+          if (Number.isFinite(num) && num > maxSeq) {
+            maxSeq = num;
+          }
+        }
+      });
+
+      const nextSeq = String(maxSeq + 1).padStart(3, '0');
+      return `${prefix}${nextSeq}`;
+    }
+
+    function switchDefaultCompany(code) {
+      db.activeCompany = code;
+      saveDB();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['orders', 'drafts', 'customers', 'export', 'settings'];
+      tabs.forEach((t) => {
+        const el = document.getElementById('tab-' + t);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById('nav-' + t);
+        if (navBtn) navBtn.classList.toggle('active', t === tabName);
+      });
+      if (tabName === 'export') {
+        initDefaultCurrentMonthIfEmpty();
+      }
+      renderAll();
+    }
+
+    function initDefaultCurrentMonthIfEmpty() {
+      const startEl = document.getElementById('filterStartDate');
+      const endEl = document.getElementById('filterEndDate');
+      const monthSel = document.getElementById('filterMonthPresetSelect');
+      if (!startEl.value && !endEl.value) {
+        const now = new Date();
+        const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        applyMonthPreset(ym, false);
+        if (monthSel) monthSel.value = ym;
+      }
+    }
+
+    function applyMonthPreset(ym, triggerRender = true) {
+      const startEl = document.getElementById('filterStartDate');
+      const endEl = document.getElementById('filterEndDate');
+      if (!ym) {
+        startEl.value = '';
+        endEl.value = '';
+      } else {
+        const [y, m] = ym.split('-').map(Number);
+        const lastDay = new Date(y, m, 0).getDate();
+        startEl.value = `${ym}-01`;
+        endEl.value = `${ym}-${String(lastDay).padStart(2, '0')}`;
+      }
+      if (triggerRender) renderLedger();
+    }
+
+    function filterOrdersBy(mode) {
+      db.orderFilter = mode;
+      saveDB(true);
+      switchTab('orders');
+    }
+
+    function resetOrderQuery() {
+      db.orderFilter = 'all';
+      saveDB(true);
+      document.getElementById('ordSearchKeyword').value = '';
+      document.getElementById('ordSearchInvoice').value = '';
+      document.getElementById('ordSearchPayWay').value = '';
+      document.getElementById('ordSearchCompany').value = '';
+      document.getElementById('ordSearchPayState').value = 'all';
+      renderAll();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('show');
+    }
+
+    function openNasModal() {
+      document.getElementById('nasUrl').value = db.nas.url || '';
+      document.getElementById('nasUser').value = db.nas.user || '';
+      document.getElementById('nasPass').value = db.nas.pass || '';
+      document.getElementById('nasAutoSync').checked = db.nas.autoSync !== false;
+      document.getElementById('nasModal').classList.add('show');
+    }
+
+    function getParsedTeaCatalog() {
+      return (db.config.teas || []).map((raw) => {
+        const parts = String(raw).split('|');
+        return {
+          name: (parts[0] || '').trim(),
+          price: parseFloat(parts[1]) || 0,
+          unit: (parts[2] || '盒').trim() || '盒'
+        };
+      }).filter((t) => t.name);
+    }
+
+    function populateLogisticsCombo(currentVal = '') {
+      const list = Array.from(new Set(['', ...(db.config.logistics || [])]));
+      const sel = document.getElementById('ordLogisticsSelect');
+      sel.innerHTML = list.map((l) =>
+        l === ''
+          ? `<option value="">-- 选运输方式 --</option>`
+          : `<option value="${escapeHtml(l)}" ${l === currentVal ? 'selected' : ''}>${escapeHtml(l)}</option>`
+      ).join('');
+      document.getElementById('ordLogistics').value = currentVal;
+    }
+
+    function onLogisticsSelectChange(val) {
+      if (val) {
+        document.getElementById('ordLogistics').value = val;
+      }
+    }
+
+    function addOrderLineRow(line = { tea: '', qty: 1, unit: '盒', price: 0 }) {
+      const container = document.getElementById('orderLinesContainer');
+      const catalog = getParsedTeaCatalog();
+      const row = document.createElement('div');
+      row.className = 'line-item-row';
+
+      const optionsHtml = `<option value="">-- 从目录选择 --</option>` +
+        catalog.map((t, idx) =>
+          `<option value="${idx}" ${t.name === line.tea ? 'selected' : ''}>${escapeHtml(t.name)} (¥${t.price}/${escapeHtml(t.unit)})</option>`
+        ).join('');
+
+      const unitOptions = ['盒', '斤', '罐', '饼', '箱', '件'];
+      const currentUnit = line.unit || '盒';
+      const unitHtml = unitOptions.map((u) =>
+        `<option value="${u}" ${u === currentUnit ? 'selected' : ''}>${u}</option>`
+      ).join('');
+
+      row.innerHTML = `
+        <div class="tea-combo">
+          <select class="line-tea-select">${optionsHtml}</select>
+          <input class="line-tea" type="text" placeholder="品名（可直接修改）" value="${escapeHtml(line.tea || '')}" />
+        </div>
+        <input class="line-qty" type="number" step="0.1" min="0.1" placeholder="数量" value="${line.qty ?? 1}" />
+        <select class="line-unit">${unitHtml}</select>
+        <input class="line-price" type="number" step="0.01" min="0" placeholder="单价" value="${line.price ?? 0}" />
+        <div class="line-subtotal">¥0.00</div>
+        <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove(); recalcModalSubtotal();">删除</button>
+      `;
+
+      const sel = row.querySelector('.line-tea-select');
+      const nameInput = row.querySelector('.line-tea');
+      const priceInput = row.querySelector('.line-price');
+      const unitSelect = row.querySelector('.line-unit');
+
+      sel.addEventListener('change', () => {
+        if (sel.value === '') return;
+        const chosen = catalog[parseInt(sel.value, 10)];
+        if (chosen) {
+          nameInput.value = chosen.name;
+          priceInput.value = chosen.price;
+          if (unitOptions.includes(chosen.unit)) {
+            unitSelect.value = chosen.unit;
+          }
+          recalcModalSubtotal();
+        }
+      });
+
+      row.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', recalcModalSubtotal));
+      container.appendChild(row);
+      recalcModalSubtotal();
+    }
+
+    function recalcModalSubtotal() {
+      let grandTotal = 0;
+      document.querySelectorAll('#orderLinesContainer .line-item-row').forEach((row) => {
+        const qty = parseFloat(row.querySelector('.line-qty').value) || 0;
+        const price = parseFloat(row.querySelector('.line-price').value) || 0;
+        const sub = +(qty * price).toFixed(2);
+        grandTotal += sub;
+        row.querySelector('.line-subtotal').textContent = '¥' + sub.toFixed(2);
+      });
+      const totalEl = document.getElementById('modalOrderTotal');
+      if (totalEl) totalEl.textContent = '¥' + grandTotal.toFixed(2);
+    }
+
+    function openOrderModal(mode = 'order', preset = null) {
+      document.getElementById('orderMode').value = mode;
+      document.getElementById('editingOrderId').value = '';
+      document.getElementById('orderModalTitle').textContent =
+        mode === 'draft' ? '新建待发货预备单' : '新建销售订单';
+      document.getElementById('ordCustomer').value = preset ? preset.customer : '';
+      document.getElementById('ordCompany').value = preset ? preset.company : db.activeCompany;
+      document.getElementById('ordDate').value = new Date().toISOString().slice(0, 10);
+
+      const defaultLog = preset ? (preset.logistics || '') : ((db.config.logistics && db.config.logistics[0]) || '');
+      populateLogisticsCombo(defaultLog);
+
+      document.getElementById('ordInvoiceStatus').value = preset ? (preset.invoiceStatus || '未开票') : '未开票';
+      document.getElementById('ordPaymentMethod').value = preset ? (preset.paymentMethod || '微信') : '微信';
+      document.getElementById('ordPaid').value = 0;
+      document.getElementById('ordRemark').value = preset ? (preset.remark || '') : '';
+
+      document.getElementById('customerDatalist').innerHTML =
+        db.customers.map((c) => `<option value="${escapeHtml(c.name)}"></option>`).join('');
+
+      const linesEl = document.getElementById('orderLinesContainer');
+      linesEl.innerHTML = '';
+      if (preset && Array.isArray(preset.items) && preset.items.length) {
+        preset.items.forEach((it) => addOrderLineRow(it));
+      } else {
+        const catalog = getParsedTeaCatalog();
+        const first = catalog[0] || { name: '阳羡红茶礼盒', price: 280, unit: '盒' };
+        addOrderLineRow({ tea: first.name, qty: 1, unit: first.unit, price: first.price });
+      }
+
+      document.getElementById('orderModal').classList.add('show');
+    }
+
+    function openEditOrderModal(orderId) {
+      const ord = db.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+
+      document.getElementById('orderMode').value = 'order';
+      document.getElementById('editingOrderId').value = ord.id;
+      document.getElementById('orderModalTitle').textContent = `修改销售订单（单号：${ord.id}）`;
+      document.getElementById('ordCustomer').value = ord.customer || '';
+      document.getElementById('ordCompany').value = ord.company || db.activeCompany;
+      document.getElementById('ordDate').value = ord.date || new Date().toISOString().slice(0, 10);
+
+      populateLogisticsCombo(ord.logistics || '');
+
+      document.getElementById('ordInvoiceStatus').value = ord.invoiceStatus || '未开票';
+      document.getElementById('ordPaymentMethod').value = ord.paymentMethod || '微信';
+      document.getElementById('ordPaid').value = Number(ord.paid || 0);
+      document.getElementById('ordRemark').value = ord.remark || '';
+
+      document.getElementById('customerDatalist').innerHTML =
+        db.customers.map((c) => `<option value="${escapeHtml(c.name)}"></option>`).join('');
+
+      const linesEl = document.getElementById('orderLinesContainer');
+      linesEl.innerHTML = '';
+      if (Array.isArray(ord.items) && ord.items.length) {
+        ord.items.forEach((it) => addOrderLineRow(it));
+      } else {
+        addOrderLineRow({ tea: '阳羡红茶礼盒', qty: 1, unit: '盒', price: 280 });
+      }
+
+      document.getElementById('orderModal').classList.add('show');
+    }
+
+    function saveOrder() {
+      const customer = document.getElementById('ordCustomer').value.trim();
+      if (!customer) {
+        alert('请填写客户单位名称');
+        return;
+      }
+
+      const items = [];
+      let total = 0;
+      document.querySelectorAll('#orderLinesContainer .line-item-row').forEach((row) => {
+        const tea = row.querySelector('.line-tea').value.trim() || '茶叶产品';
+        const qty = parseFloat(row.querySelector('.line-qty').value) || 0;
+        const unit = row.querySelector('.line-unit').value || '盒';
+        const price = parseFloat(row.querySelector('.line-price').value) || 0;
+        const amount = +(qty * price).toFixed(2);
+        total += amount;
+        items.push({ tea, qty, unit, price, amount });
+      });
+
+      const mode = document.getElementById('orderMode').value;
+      const editingId = document.getElementById('editingOrderId').value.trim();
+      const paidVal = mode === 'draft' ? 0 : +(parseFloat(document.getElementById('ordPaid').value) || 0);
+      const invoiceVal = document.getElementById('ordInvoiceStatus').value || '未开票';
+
+      const payload = {
+        date: document.getElementById('ordDate').value || new Date().toISOString().slice(0, 10),
+        customer,
+        company: document.getElementById('ordCompany').value,
+        logistics: document.getElementById('ordLogistics').value.trim(),
+        invoiceStatus: invoiceVal,
+        paymentMethod: document.getElementById('ordPaymentMethod').value || '微信',
+        remark: document.getElementById('ordRemark').value.trim(),
+        items,
+        total: +total.toFixed(2),
+        paid: paidVal
+      };
+
+      if (!db.customers.some((c) => c.name === customer)) {
+        db.customers.push({ name: customer, phone: '', address: '' });
+      }
+
+      if (editingId && mode === 'order') {
+        const existingIdx = db.orders.findIndex((o) => o.id === editingId);
+        if (existingIdx !== -1) {
+          db.orders[existingIdx] = { ...db.orders[existingIdx], ...payload };
+        }
+      } else if (mode === 'draft') {
+        db.drafts.unshift({ id: generateOrderNo('draft'), ...payload });
+      } else {
+        db.orders.unshift({ id: generateOrderNo('order'), ...payload });
+      }
+
+      saveDB();
+      closeModal('orderModal');
+      renderAll();
+    }
+
+    function confirmDraftToOrder(draftId) {
+      const idx = db.drafts.findIndex((d) => d.id === draftId);
+      if (idx === -1) return;
+      const [draft] = db.drafts.splice(idx, 1);
+      draft.id = generateOrderNo('order');
+      draft.paid = draft.paid || 0;
+      draft.invoiceStatus = draft.invoiceStatus || '未开票';
+      draft.paymentMethod = draft.paymentMethod || '微信';
+      db.orders.unshift(draft);
+      saveDB();
+      renderAll();
+    }
+
+    function requestSettleOrder(orderId) {
+      const ord = db.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      requireSecurityPassword(
+        '🔐 结清订单尾款验证',
+        `即将把订单 [${ord.id} · ${ord.customer}] 的已收金额设为 ¥${Number(ord.total || 0).toFixed(2)}，请输入安全密码确认。`,
+        () => {
+          ord.paid = ord.total;
+          if (ord.invoiceStatus === '已开票未付款') {
+            ord.invoiceStatus = '已开票已付款';
+          }
+          saveDB();
+          renderAll();
+        }
+      );
+    }
+
+    function requestSettleAllReceivables() {
+      requireSecurityPassword(
+        '🔐 一键结清全部待收款验证',
+        '即将把所有未结清销售订单标记为已结清，此为高敏感账务操作，请输入安全密码确认。',
+        () => {
+          db.orders.forEach((o) => {
+            o.paid = o.total;
+            if (o.invoiceStatus === '已开票未付款') {
+              o.invoiceStatus = '已开票已付款';
+            }
+          });
+          saveDB();
+          renderAll();
+        }
+      );
+    }
+
+    function requestDeleteOrder(orderId) {
+      const ord = db.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      requireSecurityPassword(
+        '🔐 删除销售订单验证',
+        `确定要永久删除销售订单 [${ord.id} · ${ord.customer} · ¥${ord.total}] 吗？删除后不可恢复，请输入安全密码。`,
+        () => {
+          db.orders = db.orders.filter((o) => o.id !== orderId);
+          saveDB();
+          renderAll();
+        }
+      );
+    }
+
+    function requestDeleteDraft(draftId) {
+      const draft = db.drafts.find((d) => d.id === draftId);
+      if (!draft) return;
+      requireSecurityPassword(
+        '🔐 删除待发货预备单验证',
+        `确定要删除预备单 [${draft.id} · ${draft.customer}] 吗？请输入安全密码确认。`,
+        () => {
+          db.drafts = db.drafts.filter((d) => d.id !== draftId);
+          saveDB();
+          renderAll();
+        }
+      );
+    }
+
+    function openCustomerModal(customerName = '') {
+      const target = customerName ? db.customers.find((c) => c.name === customerName) : null;
+      document.getElementById('customerModalTitle').textContent = target ? '编辑客户档案' : '新增客户档案';
+      document.getElementById('custEditOldName').value = target ? target.name : '';
+      document.getElementById('custNameInput').value = target ? target.name : '';
+      document.getElementById('custPhoneInput').value = target ? (target.phone || '') : '';
+      document.getElementById('custAddressInput').value = target ? (target.address || '') : '';
+      document.getElementById('customerModal').classList.add('show');
+    }
+
+    function saveCustomerForm() {
+      const oldName = document.getElementById('custEditOldName').value.trim();
+      const newName = document.getElementById('custNameInput').value.trim();
+      const phone = document.getElementById('custPhoneInput').value.trim();
+      const address = document.getElementById('custAddressInput').value.trim();
+
+      if (!newName) {
+        alert('请填写客户单位名称');
+        return;
+      }
+
+      if (oldName) {
+        const target = db.customers.find((c) => c.name === oldName);
+        if (target) {
+          target.name = newName;
+          target.phone = phone;
+          target.address = address;
+        }
+        if (oldName !== newName) {
+          db.orders.forEach((o) => { if (o.customer === oldName) o.customer = newName; });
+          db.drafts.forEach((d) => { if (d.customer === oldName) d.customer = newName; });
+        }
+      } else {
+        const existing = db.customers.find((c) => c.name === newName);
+        if (existing) {
+          existing.phone = phone;
+          existing.address = address;
+        } else {
+          db.customers.push({ name: newName, phone, address });
+        }
+      }
+
+      saveDB();
+      closeModal('customerModal');
+      renderAll();
+    }
+
+    function requestDeleteCustomer(idx) {
+      const c = db.customers[parseInt(idx, 10)];
+      if (!c) return;
+      requireSecurityPassword(
+        '🔐 删除客户档案验证',
+        `确定要删除客户 [${c.name}] 吗？请输入安全密码确认。`,
+        () => {
+          db.customers.splice(parseInt(idx, 10), 1);
+          saveDB();
+          renderAll();
+        }
+      );
+    }
+
+    function saveSettings() {
+      db.config.xinjie = document.getElementById('cfgXinjie').value;
+      db.config.fengyun = document.getElementById('cfgFengyun').value;
+      db.config.teas = document.getElementById('cfgTeas').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      db.config.logistics = document.getElementById('cfgLogistics').value.split('\n').map((s) => s.trim()).filter(Boolean);
+      saveDB();
+      alert('✅ 配置已保存并同步');
+    }
+
+    function formatItemLine(item) {
+      const unit = item.unit || '盒';
+      return `${item.tea} × ${item.qty}${unit}`;
+    }
+
+    function getAllLedgerEntries() {
+      const orderEntries = db.orders.map((o) => ({ ...o, docType: 'order', docTypeLabel: '销售订单' }));
+      const draftEntries = db.drafts.map((d) => ({ ...d, docType: 'draft', docTypeLabel: '待发货预备单' }));
+      return [...orderEntries, ...draftEntries].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+    }
+
+    function getFilteredLedgerEntries() {
+      const custFilter = document.getElementById('filterCustomerSelect').value;
+      const invFilter = document.getElementById('filterInvoiceSelect').value;
+      const payWayFilter = document.getElementById('filterPayWaySelect').value;
+      const typeFilter = document.getElementById('filterDocTypeSelect').value;
+      const startDate = document.getElementById('filterStartDate').value;
+      const endDate = document.getElementById('filterEndDate').value;
+
+      return getAllLedgerEntries().filter((item) => {
+        if (custFilter && item.customer !== custFilter) return false;
+        if (invFilter && (item.invoiceStatus || '未开票') !== invFilter) return false;
+        if (payWayFilter && (item.paymentMethod || '微信') !== payWayFilter) return false;
+        if (typeFilter !== 'all' && item.docType !== typeFilter) return false;
+        if (startDate && (item.date || '') < startDate) return false;
+        if (endDate && (item.date || '') > endDate) return false;
+        return true;
+      });
+    }
+
+    function resetLedgerFilters() {
+      document.getElementById('filterMonthPresetSelect').value = '';
+      document.getElementById('filterCustomerSelect').value = '';
+      document.getElementById('filterInvoiceSelect').value = '';
+      document.getElementById('filterPayWaySelect').value = '';
+      document.getElementById('filterDocTypeSelect').value = 'order';
+      document.getElementById('filterStartDate').value = '';
+      document.getElementById('filterEndDate').value = '';
+      renderLedger();
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function buildPrintableDocumentHtml(bodyHtml, titleText) {
+      return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(titleText)}</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 12mm 18mm 12mm;
+      @bottom-left {
+        content: "序号 / 凭证：${escapeHtml(titleText)}";
+        font-size: 10px;
+        color: #4b5563;
+      }
+      @bottom-right {
+        content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+        font-size: 10px;
+        color: #4b5563;
+      }
+    }
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #111827; padding: 6px; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    th, td { border: 1px solid #9ca3af; padding: 7px 8px; font-size: 12px; }
+  </style>
+</head>
+<body>${bodyHtml}</body>
+</html>`;
+    }
+
+    async function invokeSystemPrinter(bodyHtml, titleText) {
+      const fullHtml = buildPrintableDocumentHtml(bodyHtml, titleText);
+      const bridge = getBridge();
+      if (bridge && typeof bridge.printHTML === 'function') {
+        try {
+          await bridge.printHTML(fullHtml);
+          return;
+        } catch (e) {}
+      }
+      const mount = document.getElementById('printMountArea');
+      if (mount) {
+        mount.innerHTML = bodyHtml + `
+          <div style="margin-top:16px;padding-top:8px;border-top:1px dashed #9ca3af;display:flex;justify-content:space-between;font-size:11px;color:#4b5563;">
+            <span>单据序号：${escapeHtml(titleText)}</span>
+            <span>${escapeHtml(SYSTEM_BRAND_FOOTER)}</span>
+          </div>
+        `;
+      }
+      window.print();
+    }
+
+    function buildDeliveryHtml(entry) {
+      const custObj = db.customers.find((c) => c.name === entry.customer) || {};
+      const companyTitle = getCompanyName(entry.company);
+      const companyMeta = getCompanyMetaText(entry.company);
+      const items = entry.items || [];
+      const invStatus = entry.invoiceStatus || '未开票';
+      const payWay = entry.paymentMethod || '微信';
+      const remarkText = String(entry.remark || '').trim();
+
+      return `
+        <div style="text-align:center;border-bottom:2px solid #153e2e;padding-bottom:12px;margin-bottom:14px;">
+          <div style="font-size:21px;font-weight:800;color:#153e2e;letter-spacing:1px;">${escapeHtml(companyTitle)}</div>
+          <div style="font-size:20px;font-weight:700;color:#111827;letter-spacing:4px;margin-top:6px;">送货单</div>
+          ${companyMeta ? `<div style="font-size:12px;color:#4b5563;margin-top:6px;">${escapeHtml(companyMeta)}</div>` : ''}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#374151;margin-bottom:10px;padding:0 2px;">
+          <div>单号：<strong>${escapeHtml(entry.id)}</strong></div>
+          <div>开单日期：<strong>${escapeHtml(entry.date || '')}</strong></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:13px;margin-bottom:16px;background:#f9fafb;padding:12px;border-radius:8px;border:1px solid #e5e7eb;">
+          <div><strong>购货/收货单位：</strong>${escapeHtml(entry.customer)}</div>
+          <div><strong>运输方式：</strong>${escapeHtml(entry.logistics || '—')}</div>
+          <div><strong>联系电话：</strong>${escapeHtml(custObj.phone || '—')}</div>
+          <div><strong>付款方式：</strong>${escapeHtml(payWay)}</div>
+          <div><strong>收货地址：</strong>${escapeHtml(custObj.address || '—')}</div>
+          <div><strong>开票状态：</strong>${escapeHtml(invStatus)}</div>
+          ${remarkText ? `<div style="grid-column:1 / -1;"><strong>备注说明：</strong>${escapeHtml(remarkText)}</div>` : ''}
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #9ca3af;background:#f3f4f6;padding:8px 10px;font-size:13px;width:48px;">序号</th>
+              <th style="border:1px solid #9ca3af;background:#f3f4f6;padding:8px 10px;font-size:13px;">茶品名称</th>
+              <th style="border:1px solid #9ca3af;background:#f3f4f6;padding:8px 10px;font-size:13px;width:110px;">数量及单位</th>
+              <th style="border:1px solid #9ca3af;background:#f3f4f6;padding:8px 10px;font-size:13px;width:110px;">单价（元）</th>
+              <th style="border:1px solid #9ca3af;background:#f3f4f6;padding:8px 10px;font-size:13px;width:120px;">金额（元）</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${items.map((it, idx) => `
+              <tr>
+                <td style="border:1px solid #9ca3af;padding:8px 10px;font-size:13px;">${idx + 1}</td>
+                <td style="border:1px solid #9ca3af;padding:8px 10px;font-size:13px;">${escapeHtml(it.tea)}</td>
+                <td style="border:1px solid #9ca3af;padding:8px 10px;font-size:13px;">${it.qty} ${escapeHtml(it.unit || '盒')}</td>
+                <td style="border:1px solid #9ca3af;padding:8px 10px;font-size:13px;">¥${Number(it.price || 0).toFixed(2)}</td>
+                <td style="border:1px solid #9ca3af;padding:8px 10px;font-size:13px;">¥${Number(it.amount ?? (it.qty * it.price) ?? 0).toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <div style="display:flex;justify-content:flex-end;gap:24px;font-size:14px;font-weight:700;margin-bottom:28px;">
+          <div>合计金额：¥${Number(entry.total || 0).toFixed(2)}</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:24px;">
+          <div>经办/开单人：________________</div>
+          <div style="display:inline-block;border:2px solid #dc2626;color:#dc2626;padding:6px 14px;border-radius:6px;font-weight:700;font-size:12px;">${escapeHtml(companyTitle)}（送货专用）</div>
+          <div>客户签收：________________</div>
+        </div>
+
+        <div style="margin-top:26px;padding-top:10px;border-top:1px dashed #d1d5db;display:flex;justify-content:space-between;font-size:11px;color:#6b7280;">
+          <span>单据编号：${escapeHtml(entry.id)}</span>
+          <span>${escapeHtml(SYSTEM_BRAND_FOOTER)}</span>
+        </div>
+      `;
+    }
+
+    function buildDeliveryRows(entry) {
+      const companyMeta = getCompanyMetaText(entry.company);
+      const rows = [
+        [getCompanyName(entry.company)],
+        ['送货单'],
+        companyMeta ? [companyMeta] : [],
+        ['单号', entry.id, '开单日期', entry.date || ''],
+        ['客户单位', entry.customer, '开票状态', entry.invoiceStatus || '未开票'],
+        ['付款方式', entry.paymentMethod || '微信', '运输方式', entry.logistics || '']
+      ];
+      if (String(entry.remark || '').trim()) {
+        rows.push(['备注', String(entry.remark).trim(), '', '']);
+      }
+      rows.push([]);
+      rows.push(['序号', '茶品名称', '数量', '单位', '单价（元）', '金额（元）']);
+      (entry.items || []).forEach((it, idx) => {
+        rows.push([
+          idx + 1,
+          it.tea,
+          it.qty,
+          it.unit || '盒',
+          Number(it.price || 0).toFixed(2),
+          Number(it.amount ?? (it.qty * it.price) ?? 0).toFixed(2)
+        ]);
+      });
+      rows.push([]);
+      rows.push(['合计金额', Number(entry.total || 0).toFixed(2)]);
+      return rows;
+    }
+
+    function buildSalesListHtml() {
+      const list = getFilteredLedgerEntries();
+      const custFilter = document.getElementById('filterCustomerSelect').value || '全部客户';
+      const startDate = document.getElementById('filterStartDate').value || '';
+      const endDate = document.getElementById('filterEndDate').value || '';
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      const dates = list.map((x) => x.date).filter(Boolean).sort();
+      const periodStart = startDate || (dates[0] || todayStr);
+      const periodEnd = endDate || (dates[dates.length - 1] || todayStr);
+
+      const activeCompTitle = getCompanyName(db.activeCompany);
+      const companyMeta = getCompanyMetaText(db.activeCompany);
+
+      const custObj = (custFilter && custFilter !== '全部客户')
+        ? (db.customers.find((c) => c.name === custFilter) || {})
+        : {};
+      const custPhoneText = custObj.phone ? custObj.phone : '—';
+      const custAddrText = custObj.address ? custObj.address : '—';
+
+      const sumTotal = list.reduce((s, x) => s + Number(x.total || 0), 0);
+
+      const bodyRowsHtml = list.length
+        ? list.map((x) => {
+            const items = (x.items && x.items.length)
+              ? x.items
+              : [{ tea: '—', unit: '—', qty: 0, price: 0 }];
+            const rowSpan = items.length;
+            const totalNum = Number(x.total || 0);
+            const orderRemark = String(x.remark || '').trim() || '—';
+
+            return items.map((it, idx) => {
+              const teaName = escapeHtml(it.tea || '—');
+              const specText = escapeHtml(it.unit || '—');
+              const qtyText = escapeHtml(formatQtyDisplay(it.qty));
+              const priceText = escapeHtml(formatMoney(it.price));
+
+              if (idx === 0) {
+                return `
+                  <tr>
+                    <td rowspan="${rowSpan}" style="border:1px solid #9ca3af;padding:8px 9px;font-size:12px;vertical-align:middle;white-space:nowrap;">${escapeHtml(x.date || '')}</td>
+                    <td rowspan="${rowSpan}" style="border:1px solid #9ca3af;padding:8px 9px;font-size:12px;vertical-align:middle;white-space:nowrap;">${escapeHtml(x.id || '')}</td>
+                    <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;vertical-align:middle;">${teaName}</td>
+                    <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:center;vertical-align:middle;">${specText}</td>
+                    <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:center;vertical-align:middle;">${qtyText}</td>
+                    <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:right;vertical-align:middle;white-space:nowrap;">${priceText}</td>
+                    <td rowspan="${rowSpan}" style="border:1px solid #9ca3af;padding:8px 9px;font-size:12px;text-align:right;vertical-align:middle;white-space:nowrap;">${escapeHtml(formatMoney(totalNum))}</td>
+                    <td rowspan="${rowSpan}" style="border:1px solid #9ca3af;padding:8px 9px;font-size:12px;vertical-align:middle;">${escapeHtml(orderRemark)}</td>
+                  </tr>
+                `;
+              }
+
+              return `
+                <tr>
+                  <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;vertical-align:middle;">${teaName}</td>
+                  <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:center;vertical-align:middle;">${specText}</td>
+                  <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:center;vertical-align:middle;">${qtyText}</td>
+                  <td style="border:1px solid #9ca3af;padding:7px 9px;font-size:12px;text-align:right;vertical-align:middle;white-space:nowrap;">${priceText}</td>
+                </tr>
+              `;
+            }).join('');
+          }).join('')
+        : `
+          <tr>
+            <td colspan="8" style="border:1px solid #9ca3af;padding:24px;text-align:center;color:#6b7280;font-size:12px;">
+              当前筛选条件下暂无订单记录
+            </td>
+          </tr>
+        `;
+
+      return `
+        <div style="text-align:center;margin-bottom:10px;">
+          <div style="font-size:22px;font-weight:800;color:#111827;letter-spacing:1px;">${escapeHtml(activeCompTitle)}</div>
+          ${companyMeta ? `<div style="font-size:12px;color:#4b5563;margin-top:4px;">${escapeHtml(companyMeta)}</div>` : ''}
+          <div style="font-size:19px;font-weight:700;color:#111827;letter-spacing:3px;margin-top:10px;">销货清单</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:#111827;margin-bottom:8px;">
+          <div>客户：${escapeHtml(custFilter)}</div>
+          <div>日期：${escapeHtml(periodStart)}至${escapeHtml(periodEnd)}</div>
+        </div>
+
+        <div style="border-top:2px solid #111827;padding-top:10px;margin-bottom:10px;font-size:12px;color:#111827;">
+          客户电话：${escapeHtml(custPhoneText)} · 客户地址：${escapeHtml(custAddrText)}
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;">日期</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;">单号</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;">茶品</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;text-align:center;width:54px;">规格</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;text-align:center;width:54px;">数量</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;text-align:right;">单价</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;text-align:right;">金额</th>
+              <th style="border:1px solid #9ca3af;background:#f9fafb;padding:8px 9px;font-size:12px;color:#111827;font-weight:700;">备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bodyRowsHtml}
+            <tr>
+              <td colspan="6" style="border:1px solid #9ca3af;padding:9px 10px;font-size:12px;font-weight:700;color:#111827;">
+                合计（大写）：${escapeHtml(amountToChineseUpper(sumTotal))}
+              </td>
+              <td style="border:1px solid #9ca3af;padding:9px 10px;font-size:12px;font-weight:700;text-align:right;white-space:nowrap;">${escapeHtml(formatMoney(sumTotal))}</td>
+              <td style="border:1px solid #9ca3af;padding:9px 10px;font-size:12px;color:#4b5563;">共 ${list.length} 笔</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:12px;color:#111827;margin-top:12px;line-height:1.6;">
+          本期共 ${list.length} 笔，销售合计 ${escapeHtml(formatMoney(sumTotal))}。如有出入请及时联系核对。
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;font-size:13px;color:#111827;margin-top:26px;padding-bottom:6px;">
+          <div>${escapeHtml(activeCompTitle)}（盖章）：________</div>
+          <div>客户确认签字：________</div>
+        </div>
+
+        <div style="margin-top:18px;padding-top:8px;border-top:1px dashed #d1d5db;display:flex;justify-content:space-between;font-size:11px;color:#6b7280;">
+          <span>序号：第 1-${Math.max(1, list.length)} 笔清单</span>
+          <span>多页打印自动标注页码</span>
+        </div>
+      `;
+    }
+
+    function buildSalesListRows() {
+      const list = getFilteredLedgerEntries();
+      const custFilter = document.getElementById('filterCustomerSelect').value || '全部客户';
+      const startDate = document.getElementById('filterStartDate').value || '';
+      const endDate = document.getElementById('filterEndDate').value || '';
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const dates = list.map((x) => x.date).filter(Boolean).sort();
+      const periodStart = startDate || (dates[0] || todayStr);
+      const periodEnd = endDate || (dates[dates.length - 1] || todayStr);
+
+      const companyMeta = getCompanyMetaText(db.activeCompany);
+      const sumTotal = list.reduce((s, x) => s + Number(x.total || 0), 0);
+
+      const rows = [
+        [getCompanyName(db.activeCompany)],
+        ['销货清单'],
+        companyMeta ? [companyMeta] : [],
+        [`客户：${custFilter}`, '', '', '', '', '', '', `日期：${periodStart}至${periodEnd}`],
+        ['日期', '单号', '茶品', '规格', '数量', '单价', '金额', '备注']
+      ];
+
+      list.forEach((o) => {
+        const items = (o.items && o.items.length) ? o.items : [{ tea: '—', unit: '—', qty: 0, price: 0 }];
+        const orderRemark = String(o.remark || '').trim() || '—';
+        items.forEach((it, idx) => {
+          rows.push([
+            idx === 0 ? (o.date || '') : '',
+            idx === 0 ? (o.id || '') : '',
+            it.tea,
+            it.unit || '—',
+            formatQtyDisplay(it.qty),
+            Number(it.price || 0).toFixed(2),
+            idx === 0 ? Number(o.total || 0).toFixed(2) : '',
+            idx === 0 ? orderRemark : ''
+          ]);
+        });
+      });
+
+      rows.push([
+        `合计（大写）：${amountToChineseUpper(sumTotal)}`,
+        '', '', '', '', '',
+        sumTotal.toFixed(2),
+        `共 ${list.length} 笔`
+      ]);
+      return rows;
+    }
+
+    function renderExcelPreviewTable(rows) {
+      return `
+        <table class="excel-preview-table">
+          <tbody>
+            ${rows.map((r, rIdx) => {
+              if (rIdx === 0) {
+                return `<tr><td colspan="8" style="text-align:center;font-size:18px;font-weight:800;color:#111827;border:none;padding:6px 0;">${escapeHtml(r[0] || '')}</td></tr>`;
+              }
+              if (rIdx === 1) {
+                return `<tr><td colspan="8" style="text-align:center;font-size:16px;font-weight:700;letter-spacing:3px;border:none;padding:4px 0 6px;">${escapeHtml(r[0] || '')}</td></tr>`;
+              }
+              if (rIdx === 2 && r.length === 1) {
+                return `<tr><td colspan="8" style="text-align:center;font-size:12px;color:#4b5563;border:none;padding:0 0 10px;">${escapeHtml(r[0] || '')}</td></tr>`;
+              }
+              return `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openDocumentPreview({ title, format, htmlContent, rows, fileName }) {
+      currentPreviewState = { title, format, htmlContent, rows, fileName };
+      document.getElementById('previewModalTitle').textContent = title;
+
+      const formatNames = {
+        pdf: 'PDF 预览',
+        word: 'WORD 预览',
+        excel: 'EXCEL 预览'
+      };
+      document.getElementById('previewFormatBadge').textContent = formatNames[format] || '单据预览';
+      document.getElementById('previewFileHint').textContent = `导出文件名：${fileName}`;
+
+      const area = document.getElementById('previewContentArea');
+      if (format === 'excel' && Array.isArray(rows)) {
+        area.innerHTML = renderExcelPreviewTable(rows);
+      } else {
+        area.innerHTML = htmlContent;
+      }
+
+      document.getElementById('previewDownloadBtn').textContent =
+        format === 'pdf' ? '⬇️ 另存为 PDF' : (format === 'word' ? '⬇️ 导出 Word (.doc)' : '⬇️ 导出 Excel (.csv)');
+
+      document.getElementById('docPreviewModal').classList.add('show');
+    }
+
+    function previewDeliveryDoc(docId, format = 'pdf') {
+      const entry = getAllLedgerEntries().find((x) => x.id === docId);
+      if (!entry) return;
+      const extMap = { pdf: 'pdf', word: 'doc', excel: 'csv' };
+      const ext = extMap[format] || 'pdf';
+      openDocumentPreview({
+        title: `送货单预览 - ${entry.id}`,
+        format,
+        htmlContent: buildDeliveryHtml(entry),
+        rows: buildDeliveryRows(entry),
+        fileName: `送货单 ${entry.customer} ${entry.id}.${ext}`
+      });
+    }
+
+    function previewSalesListDoc(format = 'pdf') {
+      const custFilter = (document.getElementById('filterCustomerSelect').value || '').trim();
+      const monthVal = (document.getElementById('filterMonthPresetSelect').value || '').trim();
+      const tag = custFilter || monthVal || '全部客户';
+      const baseName = `销售清单 ${tag}`;
+      const extMap = { pdf: 'pdf', word: 'doc', excel: 'csv' };
+      const ext = extMap[format] || 'csv';
+      openDocumentPreview({
+        title: baseName,
+        format,
+        htmlContent: buildSalesListHtml(),
+        rows: buildSalesListRows(),
+        fileName: `${baseName}.${ext}`
+      });
+    }
+
+    async function executePreviewPrint() {
+      if (!currentPreviewState) return;
+      const printBodyHtml = currentPreviewState.format === 'excel'
+        ? document.getElementById('previewContentArea').innerHTML
+        : currentPreviewState.htmlContent;
+      await invokeSystemPrinter(printBodyHtml, currentPreviewState.title);
+    }
+
+    async function executePreviewDownload() {
+      if (!currentPreviewState) return;
+      const { format, htmlContent, rows, fileName, title } = currentPreviewState;
+      const bridge = getBridge();
+
+      if (format === 'pdf') {
+        if (bridge && typeof bridge.exportPDF === 'function') {
+          await bridge.exportPDF({
+            htmlContent: buildPrintableDocumentHtml(htmlContent, title),
+            defaultFileName: fileName
+          });
+        } else {
+          await invokeSystemPrinter(htmlContent, title);
+        }
+        return;
+      }
+
+      if (format === 'word') {
+        const wordDoc = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+          <head><meta charset="utf-8" /><title>${escapeHtml(title)}</title></head>
+          <body style="font-family:'Microsoft YaHei',sans-serif;">${htmlContent}</body>
+          </html>
+        `;
+        triggerDownload('\uFEFF' + wordDoc, fileName, 'application/msword;charset=utf-8;');
+        return;
+      }
+
+      if (format === 'excel') {
+        const csv = (rows || []).map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        if (bridge && typeof bridge.exportCSV === 'function') {
+          await bridge.exportCSV({ csvContent: csv, defaultFileName: fileName });
+        } else {
+          triggerDownload('\uFEFF' + csv, fileName, 'text/csv;charset=utf-8;');
+        }
+      }
+    }
+
+    function syncMonthPresetOptions() {
+      const sel = document.getElementById('filterMonthPresetSelect');
+      if (!sel) return;
+      const currentVal = sel.value;
+      const now = new Date();
+      const curYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      const prevYm = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+
+      const orderMonths = getAllLedgerEntries()
+        .map((x) => String(x.date || '').slice(0, 7))
+        .filter((m) => /^\d{4}-\d{2}$/.test(m));
+
+      const allMonths = Array.from(new Set([curYm, prevYm, ...orderMonths])).sort().reverse();
+      sel.innerHTML = `<option value="">自定义日期范围</option>` +
+        allMonths.map((m) => {
+          const label = m === curYm ? `${m}（本月自动清单）` : (m === prevYm ? `${m}（上月自动清单）` : `${m} 月度清单`);
+          return `<option value="${m}">${label}</option>`;
+        }).join('');
+      if (allMonths.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function syncCustomerFilterOptions() {
+      const sel = document.getElementById('filterCustomerSelect');
+      const currentVal = sel.value;
+      const names = Array.from(new Set([
+        ...db.customers.map((c) => c.name),
+        ...db.orders.map((o) => o.customer),
+        ...db.drafts.map((d) => d.customer)
+      ])).filter(Boolean);
+
+      sel.innerHTML = `<option value="">全部单位</option>` +
+        names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      if (names.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function renderLedger() {
+      syncMonthPresetOptions();
+      syncCustomerFilterOptions();
+      const list = getFilteredLedgerEntries();
+      const sumTotal = list.reduce((s, x) => s + (x.total || 0), 0);
+
+      document.getElementById('ledgerSummaryStrip').innerHTML = `
+        <span>共筛选出 <strong>${list.length}</strong> 笔订单</span>
+        <span>销售合计：<strong>¥${sumTotal.toFixed(2)}</strong></span>
+      `;
+
+      const sheetBox = document.getElementById('ledgerSheetPreview');
+      if (sheetBox) {
+        sheetBox.innerHTML = buildSalesListHtml();
+      }
+
+      const tbody = document.getElementById('ledgerTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-state">当前筛选条件下暂无订单记录</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((x) => {
+        const typeBadge = x.docType === 'draft'
+          ? `<span class="badge badge-draft">待发货预备单</span>`
+          : `<span class="badge badge-order">销售订单</span>`;
+        const invText = escapeHtml(x.invoiceStatus || '未开票');
+        const payWayText = escapeHtml(x.paymentMethod || '微信');
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(x.id)}</strong><br><span style="color:#6b7280;font-size:12px;">${escapeHtml(x.date || '')}</span></td>
+            <td>${typeBadge}</td>
+            <td><strong>${escapeHtml(x.customer)}</strong></td>
+            <td>${escapeHtml(getCompanyName(x.company))}</td>
+            <td>${escapeHtml((x.items || []).map(formatItemLine).join('，'))}</td>
+            <td>
+              <span class="badge badge-invoice">${invText}</span>
+              <span class="badge badge-payway">${payWayText}</span><br/>
+              <span style="font-size:12px;">金额 ¥${Number(x.total || 0).toFixed(2)}</span>
+            </td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-blue btn-sm" onclick="previewDeliveryDoc('${escapeHtml(x.id)}', 'pdf')">送货单PDF</button>
+                <button class="btn btn-primary btn-sm" onclick="previewDeliveryDoc('${escapeHtml(x.id)}', 'word')">送货单Word</button>
+                <button class="btn btn-amber btn-sm" onclick="previewDeliveryDoc('${escapeHtml(x.id)}', 'excel')">送货单Excel</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('companySelect').value = db.activeCompany;
+      document.getElementById('draftCountBadge').textContent = db.drafts.length;
+      document.getElementById('kpiDraftCount').textContent = db.drafts.length + ' 单';
+
+      const currentMonth = new Date().toISOString().slice(0, 7);
+      const monthOrders = db.orders.filter((o) => (o.date || '').startsWith(currentMonth));
+      const monthSales = monthOrders.reduce((s, o) => s + (o.total || 0), 0);
+      const monthReceived = monthOrders.reduce((s, o) => s + (o.paid || 0), 0);
+      const unpaidOrders = db.orders.filter((o) => (o.total || 0) - (o.paid || 0) > 0.009);
+      const totalDue = unpaidOrders.reduce((s, o) => s + Math.max(0, (o.total || 0) - (o.paid || 0)), 0);
+
+      document.getElementById('kpiMonthSales').textContent = '¥' + monthSales.toLocaleString();
+      document.getElementById('kpiMonthCount').textContent = `本月共 ${monthOrders.length} 笔销售订单`;
+      document.getElementById('kpiMonthReceived').textContent = '¥' + monthReceived.toLocaleString();
+      document.getElementById('kpiTotalReceivable').textContent = '¥' + totalDue.toLocaleString();
+      document.getElementById('kpiOverdueCount').textContent = `未结清销售订单：${unpaidOrders.length} 笔`;
+
+      const kw = (document.getElementById('ordSearchKeyword')?.value || '').trim().toLowerCase();
+      const invSel = document.getElementById('ordSearchInvoice')?.value || '';
+      const payWaySel = document.getElementById('ordSearchPayWay')?.value || '';
+      const compSel = document.getElementById('ordSearchCompany')?.value || '';
+      const payStateSel = document.getElementById('ordSearchPayState')?.value || 'all';
+
+      let filtered = db.orders.slice();
+      let label = '（当前筛选：全部销售订单）';
+      if (db.orderFilter === 'month') {
+        filtered = filtered.filter((o) => (o.date || '').startsWith(currentMonth));
+        label = `（当前筛选：本月 ${currentMonth} 销售订单）`;
+      } else if (db.orderFilter === 'paid') {
+        filtered = filtered.filter((o) => (o.paid || 0) > 0);
+        label = '（当前筛选：已收款销售订单）';
+      } else if (db.orderFilter === 'unpaid') {
+        filtered = filtered.filter((o) => (o.total || 0) - (o.paid || 0) > 0.009);
+        label = '（当前筛选：待收尾款销售订单）';
+      }
+
+      if (kw) {
+        filtered = filtered.filter((o) =>
+          String(o.id || '').toLowerCase().includes(kw) ||
+          String(o.customer || '').toLowerCase().includes(kw)
+        );
+      }
+      if (invSel) {
+        filtered = filtered.filter((o) => (o.invoiceStatus || '未开票') === invSel);
+      }
+      if (payWaySel) {
+        filtered = filtered.filter((o) => (o.paymentMethod || '微信') === payWaySel);
+      }
+      if (compSel) {
+        filtered = filtered.filter((o) => o.company === compSel);
+      }
+      if (payStateSel === 'unpaid') {
+        filtered = filtered.filter((o) => (o.total || 0) - (o.paid || 0) > 0.009);
+      } else if (payStateSel === 'paid') {
+        filtered = filtered.filter((o) => (o.paid || 0) > 0);
+      }
+
+      document.getElementById('orderFilterLabel').textContent = label;
+
+      const ordersBody = document.getElementById('ordersTableBody');
+      if (!filtered.length) {
+        ordersBody.innerHTML = `<tr><td colspan="10" class="empty-state">暂无符合条件的销售订单</td></tr>`;
+      } else {
+        ordersBody.innerHTML = filtered.map((o) => {
+          const due = Math.max(0, +((o.total || 0) - (o.paid || 0)).toFixed(2));
+          const items = (o.items && o.items.length)
+            ? o.items
+            : [{ tea: '—', unit: '—', qty: 0, price: 0 }];
+          const rowSpan = items.length;
+          const remarkText = String(o.remark || '').trim() || '—';
+
+          const actionBtns = `
+            <div class="action-group">
+              <button class="btn btn-outline btn-sm" onclick="openEditOrderModal('${escapeHtml(o.id)}')">✏️ 修改</button>
+              <button class="btn btn-blue btn-sm" onclick="previewDeliveryDoc('${escapeHtml(o.id)}', 'pdf')">送货单PDF</button>
+              ${due > 0.009 ? `<button class="btn btn-primary btn-sm" onclick="requestSettleOrder('${escapeHtml(o.id)}')">🔐 结清</button>` : ''}
+              <button class="btn btn-danger btn-sm" onclick="requestDeleteOrder('${escapeHtml(o.id)}')">🔐 删除</button>
+            </div>
+          `;
+
+          return items.map((it, idx) => {
+            if (idx === 0) {
+              return `
+                <tr>
+                  <td rowspan="${rowSpan}" style="white-space:nowrap;">${escapeHtml(o.date || '')}</td>
+                  <td rowspan="${rowSpan}" style="white-space:nowrap;"><strong>${escapeHtml(o.id || '')}</strong></td>
+                  <td rowspan="${rowSpan}" style="white-space:nowrap;"><strong>${escapeHtml(o.customer || '')}</strong></td>
+                  <td>${escapeHtml(it.tea || '—')}</td>
+                  <td style="text-align:center;">${escapeHtml(it.unit || '—')}</td>
+                  <td style="text-align:center;">${escapeHtml(formatQtyDisplay(it.qty))}</td>
+                  <td style="text-align:right;white-space:nowrap;">${escapeHtml(formatMoney(it.price))}</td>
+                  <td rowspan="${rowSpan}" style="text-align:right;white-space:nowrap;"><strong>${escapeHtml(formatMoney(o.total))}</strong></td>
+                  <td rowspan="${rowSpan}">${escapeHtml(remarkText)}</td>
+                  <td rowspan="${rowSpan}">${actionBtns}</td>
+                </tr>
+              `;
+            }
+
+            return `
+              <tr>
+                <td>${escapeHtml(it.tea || '—')}</td>
+                <td style="text-align:center;">${escapeHtml(it.unit || '—')}</td>
+                <td style="text-align:center;">${escapeHtml(formatQtyDisplay(it.qty))}</td>
+                <td style="text-align:right;white-space:nowrap;">${escapeHtml(formatMoney(it.price))}</td>
+              </tr>
+            `;
+          }).join('');
+        }).join('');
+      }
+
+      const draftsBody = document.getElementById('draftsTableBody');
+      if (!db.drafts.length) {
+        draftsBody.innerHTML = `<tr><td colspan="7" class="empty-state">暂无待发货预备单</td></tr>`;
+      } else {
+        draftsBody.innerHTML = db.drafts.map((d) => `
+          <tr>
+            <td><strong>${escapeHtml(d.id)}</strong><br><span style="color:#6b7280;font-size:12px;">${escapeHtml(d.date || '')}</span></td>
+            <td><strong>${escapeHtml(d.customer)}</strong></td>
+            <td>${escapeHtml(getCompanyName(d.company))}</td>
+            <td>${escapeHtml((d.items || []).map(formatItemLine).join('，'))}</td>
+            <td>
+              <span class="badge badge-invoice">${escapeHtml(d.invoiceStatus || '未开票')}</span>
+              <span class="badge badge-payway">${escapeHtml(d.paymentMethod || '微信')}</span><br/>
+              <span style="color:#4b5563;font-size:12px;">${escapeHtml(d.logistics || '-')}</span>
+            </td>
+            <td><strong>¥${d.total}</strong></td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-outline btn-sm" onclick="previewDeliveryDoc('${escapeHtml(d.id)}', 'pdf')">送货单PDF</button>
+                <button class="btn btn-primary btn-sm" onclick="confirmDraftToOrder('${escapeHtml(d.id)}')">确认发货</button>
+                <button class="btn btn-danger btn-sm" onclick="requestDeleteDraft('${escapeHtml(d.id)}')">🔐 删除</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const custBody = document.getElementById('customersTableBody');
+      if (!db.customers.length) {
+        custBody.innerHTML = `<tr><td colspan="6" class="empty-state">暂无客户记录，点击右上角「新增客户」或新建销售订单后自动沉淀</td></tr>`;
+      } else {
+        custBody.innerHTML = db.customers.map((c, idx) => {
+          const custOrders = db.orders.filter((o) => o.customer === c.name);
+          const custDue = custOrders.reduce((s, o) => s + Math.max(0, (o.total || 0) - (o.paid || 0)), 0);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(c.name)}</strong></td>
+              <td>${escapeHtml(c.phone || '-')}</td>
+              <td>${escapeHtml(c.address || '-')}</td>
+              <td>${custOrders.length} 笔</td>
+              <td>¥${custDue.toFixed(2)}</td>
+              <td>
+                <div class="action-group">
+                  <button class="btn btn-blue btn-sm" data-idx="${idx}" onclick="quickOrderForCustomer(this.dataset.idx)">一键下单</button>
+                  <button class="btn btn-outline btn-sm" data-idx="${idx}" onclick="editCustomerByIndex(this.dataset.idx)">编辑</button>
+                  <button class="btn btn-danger btn-sm" data-idx="${idx}" onclick="requestDeleteCustomer(this.dataset.idx)">🔐 删除</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cfgXinjie').value = db.config.xinjie || '';
+      document.getElementById('cfgFengyun').value = db.config.fengyun || '';
+      document.getElementById('cfgTeas').value = (db.config.teas || []).join('\n');
+      document.getElementById('cfgLogistics').value = (db.config.logistics || []).join('\n');
+
+      renderLedger();
+    }
+
+    function quickOrderForCustomer(idx) {
+      const c = db.customers[parseInt(idx, 10)];
+      if (!c) return;
+      openOrderModal('order', { customer: c.name, company: db.activeCompany });
+    }
+
+    function editCustomerByIndex(idx) {
+      const c = db.customers[parseInt(idx, 10)];
+      if (!c) return;
+      openCustomerModal(c.name);
+    }
+
+    renderAll();
+    lockAppNow();
+    if (db.nas && db.nas.url && db.nas.autoSync !== false) {
+      pullFromNas(true);
+    }
+  </script>
+</body>
+</html>
